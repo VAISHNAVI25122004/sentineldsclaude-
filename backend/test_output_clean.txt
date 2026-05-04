@@ -1,0 +1,26 @@
+PIIAuditor initialized successfully.
+--- Running Test: test_1_no_pii ---
+Input text: 'The company reported a 20% increase in revenue this quarter.'
+Detected entities: [{'text': 'this quarter', 'label': 'DATE', 'start': 47, 'end': 59, 'method': 'spacy'}]
+Calculated risk: {'score': 0.2, 'category': 'LOW'}
+----------------------------------------
+--- Running Test: test_2_person_name ---
+Input text: 'Please contact John Smith for further details.'
+Detected entities: [{'text': 'John Smith', 'label': 'PERSON', 'start': 15, 'end': 25, 'method': 'spacy'}]
+Calculated risk: {'score': 0.5, 'category': 'MEDIUM'}
+----------------------------------------
+--- Running Test: test_3_email_and_phone ---
+Input text: 'My phone number is 123-456-7890 and email is john.doe@example.com.'
+Detected entities: [{'text': 'john.doe@example.com.', 'label': 'EMAIL', 'start': 45, 'end': 66, 'method': 'regex'}, {'text': '123-456-7890', 'label': 'PHONE', 'start': 19, 'end': 31, 'method': 'regex'}]
+Calculated risk: {'score': 0.75, 'category': 'HIGH'}
+----------------------------------------
+--- Running Test: test_4_financial ---
+Input text: 'The transaction of $500 was completed.'
+Detected entities: [{'text': '500', 'label': 'MONEY', 'start': 20, 'end': 23, 'method': 'spacy'}]
+Calculated risk: {'score': 0.4, 'category': 'MEDIUM'}
+----------------------------------------
+--- Running Test: test_5_credit_card ---
+Input text: 'Use the credit card 1234-5678-9012-3456 to pay.'
+Detected entities: [{'text': '1234-5678-9012-3456', 'label': 'CREDIT_CARD', 'start': 20, 'end': 39, 'method': 'regex'}]
+Calculated risk: {'score': 1.0, 'category': 'HIGH'}
+----------------------------------------

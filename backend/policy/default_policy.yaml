@@ -1,0 +1,97 @@
+policy:
+  name: "default"
+  version: "1.0"
+  description: "Standard PII protection policy"
+  
+  # Global settings
+  settings:
+    block_on_high_risk: true        # Block processing if risk > 0.9
+    log_all_detections: true        # Always write to audit log
+    allow_partial_processing: true  # Process file even if some cells fail
+  
+  # Rules per entity type
+  # Actions: mask | tokenize | redact | block | warn | allow
+  rules:
+    EMAIL:
+      action: "mask"
+      sensitivity: "MEDIUM"
+      reason: "Email addresses are personally identifiable"
+    
+    PHONE:
+      action: "mask"
+      sensitivity: "MEDIUM"
+      reason: "Phone numbers can identify individuals"
+    
+    NAME:
+      action: "mask"
+      sensitivity: "LOW"
+      reason: "Names alone are low risk"
+    
+    SSN:
+      action: "redact"
+      sensitivity: "HIGH"
+      reason: "SSNs are critical identity documents"
+    
+    CREDIT_CARD:
+      action: "redact"
+      sensitivity: "HIGH"
+      reason: "Financial data must be fully protected"
+    
+    AADHAAR:
+      action: "redact"
+      sensitivity: "HIGH"
+      reason: "Government ID - highest protection required"
+    
+    PAN_CARD:
+      action: "tokenize"
+      sensitivity: "HIGH"
+      reason: "Tax ID needs tokenization for audit trail"
+    
+    IP_ADDRESS:
+      action: "mask"
+      sensitivity: "MEDIUM"
+      reason: "IP addresses can reveal location"
+    
+    DATE_OF_BIRTH:
+      action: "mask"
+      sensitivity: "MEDIUM"
+      reason: "DOB combined with other data is high risk"
+    
+    BANK_ACCOUNT:
+      action: "redact"
+      sensitivity: "HIGH"
+      reason: "Bank details are critical financial data"
+    
+    PASSPORT:
+      action: "redact"
+      sensitivity: "HIGH"
+      reason: "Passport numbers are government identifiers"
+    
+    ADDRESS:
+      action: "mask"
+      sensitivity: "LOW"
+      reason: "Addresses are low-medium risk"
+  
+  # Column name triggers
+  column_triggers:
+    high_risk_columns:
+      - "ssn"
+      - "aadhaar"
+      - "aadhar"
+      - "passport"
+      - "credit_card"
+      - "bank_account"
+      - "password"
+      - "secret"
+      - "api_key"
+      - "private_key"
+    
+    medium_risk_columns:
+      - "email"
+      - "phone"
+      - "mobile"
+      - "dob"
+      - "date_of_birth"
+      - "pan"
+      - "salary"
+      - "income"

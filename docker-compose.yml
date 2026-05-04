@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  sentinel-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sentinel-ds-api
+    ports:
+      - "8000:8000"
+    environment:
+      - LLM_PROVIDER=mock
+      - RISK_THRESHOLD=0.7
+      - LOG_LEVEL=INFO
+    volumes:
+      - sentinel_data:/app/data        # Persist SQLite database
+      - sentinel_uploads:/app/uploads  # Persist uploaded files
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx; httpx.get('http://localhost:8000/api/v1/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  sentinel-ui:
+    build:
+      context: .
+      dockerfile: Dockerfile.streamlit
+    container_name: sentinel-ds-ui
+    ports:
+      - "8501:8501"
+    environment:
+      - API_BASE_URL=http://sentinel-api:8000
+    depends_on:
+      sentinel-api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  sentinel_data:
+  sentinel_uploads:

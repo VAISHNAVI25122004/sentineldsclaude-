@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# Node
+node_modules/
+dist/
+.DS_Store
+
+# Data
+data/*.db
+data/*.csv
+*.csv
+
+# IDE
+.vscode/
+.idea/
+.gemini/
